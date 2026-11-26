@@ -35,8 +35,8 @@ export type Projet = {
   livrables: string[];
   schema: string;
   url: string;
-  /** Domaine affiché à la place de celui de `url`, quand l'URL réelle est technique et illisible. */
-  hote?: string;
+  /** Texte du badge à la place du domaine de `url`, quand l'URL réelle est technique et illisible. */
+  libelleLien?: string;
   capture: ImageMetadata;
   captureAlt: string;
 };
@@ -75,7 +75,7 @@ export const PROJETS: Projet[] = [
     periode: 'nov. 2026',
     annees: '2026',
     url: 'https://thed-148bd2c5d389e0b32bda.o2.myshopify.dev',
-    hote: 'thed.myshopify.dev',
+    libelleLien: 'Shop Thed',
     capture: captureThed,
     captureAlt: "Page d'accueil du site de Thed : vidéo de concert, bandeau du nouvel EP et merch",
     resume:
@@ -633,5 +633,5 @@ export function getProjet(slug: string): Projet {
 }
 
 export function projetHostname(projet: Projet): string {
-  return projet.hote ?? new URL(projet.url).hostname.replace(/^www\./, '');
+  return projet.libelleLien ?? new URL(projet.url).hostname.replace(/^www\./, '');
 }
