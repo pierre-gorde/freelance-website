@@ -145,7 +145,7 @@ const personJsonLd = JSON.stringify({
               if (typeof namespace === 'string') {
                 cal.ns[namespace] = cal.ns[namespace] || api;
                 p(cal.ns[namespace], ar);
-                p(cal, ['-', namespace, ar[2]]);
+                p(cal, ['initNamespace', namespace]);
               } else p(cal, ar);
               return;
             }
