@@ -35,6 +35,8 @@ export type Projet = {
   livrables: string[];
   schema: string;
   url: string;
+  /** Domaine affiché à la place de celui de `url`, quand l'URL réelle est technique et illisible. */
+  hote?: string;
   capture: ImageMetadata;
   captureAlt: string;
 };
@@ -73,13 +75,14 @@ export const PROJETS: Projet[] = [
     periode: 'nov. 2026',
     annees: '2026',
     url: 'https://thed-148bd2c5d389e0b32bda.o2.myshopify.dev',
+    hote: 'thed.myshopify.dev',
     capture: captureThed,
     captureAlt: "Page d'accueil du site de Thed : vidéo de concert, bandeau du nouvel EP et merch",
     resume:
       "Le site et la boutique de Thed, artiste entre rap, rock et chanson française. Shopify en headless avec un front Hydrogen sur Oxygen : merch vendu sur le site et sur l'onglet Merch de Spotify, concerts tirés de Bandsintown, dernière sortie mise à jour toute seule.",
     accroche:
       "Le site d'un artiste : merch Shopify vendu aussi sur Spotify, concerts et dernière sortie à jour sans rien saisir.",
-    fait: 'Du cadrage au site déployé en 4 jours',
+    fait: 'Du cadrage au site déployé en 3 jours',
     contexte:
       "Thed sort son EP et vend son merch : t-shirts et posters, déjà produits. Il voulait un site d'artiste, pas une boutique de plus : vendre le merch, afficher les concerts et faire entrer dans son univers. Ses fans arrivent surtout d'Instagram et de TikTok, donc le site est pensé pour leurs navigateurs intégrés sur téléphone. Le merch devait aussi apparaître sur sa fiche Spotify, ce qui impose Shopify. Et son équipe gère tout elle-même, sans code. J'ai mené le projet du cadrage à la mise en ligne : maquettes, choix d'architecture et de coûts, boutique, site et textes légaux.",
     stack: [
@@ -630,5 +633,5 @@ export function getProjet(slug: string): Projet {
 }
 
 export function projetHostname(projet: Projet): string {
-  return new URL(projet.url).hostname.replace(/^www\./, '');
+  return projet.hote ?? new URL(projet.url).hostname.replace(/^www\./, '');
 }
