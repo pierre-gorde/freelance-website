@@ -8,6 +8,7 @@ import captureHotelave from '../assets/projets/hotelave.jpg';
 import captureMargoo from '../assets/projets/margoo.jpg';
 import captureScalex from '../assets/projets/scalex-invest.jpg';
 import captureSlowAdventures from '../assets/projets/slow-adventures.jpg';
+import captureThed from '../assets/projets/thed.jpg';
 import captureUblo from '../assets/projets/ublo.jpg';
 import captureVouloirDire from '../assets/projets/vouloir-dire.jpg';
 
@@ -62,6 +63,69 @@ const note = (x: number, y: number, text: string, anchor: 'start' | 'middle' | '
   `<text class="sch-note" x="${x}" y="${y}" text-anchor="${anchor}">${text}</text>`;
 
 export const PROJETS: Projet[] = [
+  {
+    slug: 'thed',
+    titre: 'Thed',
+    client: 'Thed',
+    secteur: 'Musique, e-commerce',
+    stamp: 'Musique',
+    tone: 'ink',
+    periode: 'nov. 2026',
+    annees: '2026',
+    url: 'https://thed-148bd2c5d389e0b32bda.o2.myshopify.dev',
+    capture: captureThed,
+    captureAlt: "Page d'accueil du site de Thed : vidéo de concert, bandeau du nouvel EP et merch",
+    resume:
+      "Le site et la boutique de Thed, artiste entre rap, rock et chanson française. Shopify en headless avec un front Hydrogen sur Oxygen : merch vendu sur le site et sur l'onglet Merch de Spotify, concerts tirés de Bandsintown, dernière sortie mise à jour toute seule.",
+    accroche:
+      "Le site d'un artiste : merch Shopify vendu aussi sur Spotify, concerts et dernière sortie à jour sans rien saisir.",
+    fait: 'Du cadrage au site déployé en 4 jours',
+    contexte:
+      "Thed sort son EP et vend son merch : t-shirts et posters, déjà produits. Il voulait un site d'artiste, pas une boutique de plus : vendre le merch, afficher les concerts et faire entrer dans son univers. Ses fans arrivent surtout d'Instagram et de TikTok, donc le site est pensé pour leurs navigateurs intégrés sur téléphone. Le merch devait aussi apparaître sur sa fiche Spotify, ce qui impose Shopify. Et son équipe gère tout elle-même, sans code. J'ai mené le projet du cadrage à la mise en ligne : maquettes, choix d'architecture et de coûts, boutique, site et textes légaux.",
+    stack: [
+      'Shopify',
+      'Hydrogen',
+      'React Router',
+      'React',
+      'TypeScript',
+      'GraphQL',
+      'Oxygen',
+      'Bandsintown',
+      'Spotify',
+      'GitHub Actions',
+    ],
+    livrables: [
+      "Cadrage : univers de l'artiste, besoin, options techniques chiffrées, logistique du merch",
+      'Maquettes mobiles animées dans trois directions visuelles, puis la base retenue',
+      "Boutique Shopify au nom de l'association : t-shirt par taille, poster, pack, livraison",
+      'Site Hydrogen sur Oxygen : grille merch filtrable, fiche produit, panier en tiroir, recherche',
+      'Concerts lus sur Bandsintown et dernière sortie lue sur Apple Music, côté serveur, chaque heure',
+      "Vidéos, textes et liens modifiables dans l'admin Shopify, avec un guide pour l'équipe",
+      'Pages légales et CI GitHub Actions : types, tests, build et déploiement sur Oxygen',
+    ],
+    schema: `<svg viewBox="0 0 720 300" ${SVG_ATTRS}>${markerDef('pth')}
+  ${box(20, 20, 'Shotgun', 'Billetterie', 'external')}
+  ${arrow('pth', 140, 40, 188, 40)}
+  ${box(190, 20, 'Bandsintown', 'Concerts', 'external')}
+  ${box(440, 20, 'Apple Music', 'Dernière sortie', 'external')}
+  ${arrow('pth', 340, 130, 270, 62)}
+  ${arrow('pth', 380, 130, 480, 62)}
+  ${note(360, 94, 'Serveur, 1 h')}
+  ${box(20, 130, 'Instagram', 'TikTok', 'neutral')}
+  ${arrow('pth', 140, 150, 298, 150)}
+  ${note(219, 142, 'Fans, mobile')}
+  ${box(300, 130, 'Hydrogen', 'Oxygen', 'primary')}
+  ${arrow('pth', 420, 150, 578, 150)}
+  ${box(580, 130, 'Checkout', 'Paiement', 'external')}
+  ${arrow('pth', 360, 170, 360, 238)}
+  ${note(368, 208, 'Produits, panier', 'start')}
+  ${box(20, 240, 'Admin Shopify', 'Contenus, stock', 'neutral')}
+  ${arrow('pth', 140, 260, 298, 260)}
+  ${box(300, 240, 'Shopify', 'Storefront API', 'primary')}
+  ${arrow('pth', 420, 260, 578, 260)}
+  ${box(580, 240, 'Spotify', 'Onglet Merch', 'external')}
+</svg>`,
+  },
   {
     slug: 'dodokaz',
     titre: 'Dodokaz',

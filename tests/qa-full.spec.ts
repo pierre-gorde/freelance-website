@@ -165,7 +165,7 @@ test('home — chaque nom du bandeau clients mène à la fiche du projet', async
   await page.goto('/');
   const links = page.locator('.clients .marquee-item:not([aria-hidden]) a');
   const hrefs = await links.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
-  expect(hrefs.length).toBe(9);
+  expect(hrefs.length).toBe(10);
   for (const href of hrefs) {
     expect(href).toMatch(/^\/projets\/[a-z-]+$/);
     const response = await page.request.get(href ?? '');

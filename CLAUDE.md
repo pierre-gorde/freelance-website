@@ -59,7 +59,7 @@ scripts/weekly-report/    Rapport analytics hebdo Umami vers Resend (README déd
 tests/qa-full.spec.ts     Suite Playwright unique
 ```
 
-Contenus éditoriaux : `projets.const.ts` (les 10 projets : textes, capture, schéma SVG), `faq.const.ts`,
+Contenus éditoriaux : `projets.const.ts` (les 11 projets : textes, capture, schéma SVG), `faq.const.ts`,
 `report.const.ts`, `site.const.ts` (URLs, email, Cal.com, durées), `locale.const.ts` (locales et tarifs).
 
 ## Workflow git
@@ -114,7 +114,7 @@ Contenus éditoriaux : `projets.const.ts` (les 10 projets : textes, capture, sch
 
 - `npx playwright test` ne démarre aucun serveur (`webServer: undefined`) : lancer d'abord
   `npm run build && npm run preview` sur le port 4321.
-- Le test du bandeau clients attend exactement 9 liens : ajouter ou retirer un projet avec `client`
+- Le test du bandeau clients attend exactement 10 liens : ajouter ou retirer un projet avec `client`
   impose de mettre à jour `tests/qa-full.spec.ts`.
 - Le test anti tiret cadratin ne parcourt que les routes FR ; `/mu/methode` ne doit contenir aucun `€`
   dans `<main>`.

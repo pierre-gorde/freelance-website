@@ -225,6 +225,10 @@ const ogImage = await getImage({ src: projet.capture, width: OG_WIDTH, format: '
     position: absolute;
     left: 12px;
     bottom: 12px;
+    max-width: calc(100% - 24px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     border: var(--border);
     border-radius: var(--radius-pill);
     padding: 4px 12px;
